@@ -19,6 +19,8 @@ demand pumps).
 bRunOnDemandOnly: the start / stop levels are not used, it runs on bDemand only (the high-high still acts in
 EMPTY). A bad level is ridden through for its protection delay (the request held), then set.eWhenLevelBad:
 Stop or RunOn (keeps the request as it was, for at most set.tMaxRunOnTime, then stops).
+With a transducer fault found by its float backup (FB_LevelFloats) the level is not used at all, neither to start, to stop
+nor for the low-low cut-out: the floats alone run it, until the fault is reset.
 Parts (FB_LevelCheck, FB_Protection): a trip stops the request; a signal pauses it (source low, no flow);
 its parts: float backup (FB_LevelFloats), cleaning (FB_SumpClean), exercise (FB_Exercise), booster (FB_Booster),
 level checks (FB_LevelCheck); beside it: stages (FB_Stages -> FB_Group.nExtraMembers), the inflow estimate
@@ -266,7 +268,9 @@ END_IF;
 EvaluateParts(bRunning := bReq AND ipEquipment.bIsRunning, bResetWanted := bReset, bMasked := FALSE);
 
 (* the request *)
-IF NOT bFailed THEN
+IF bPartNoLevel THEN
+  bReq := bPartRun;               // the transducer has failed: only the floats run it, also with a reading below low-low
+ELSIF NOT bFailed THEN
   bReq := bLevelCalls OR bDemandLatch OR bDemandHeld;
   IF bEmpty AND bHighHigh THEN
     bReq := TRUE;                 // overflow: always runs

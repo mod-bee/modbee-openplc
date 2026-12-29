@@ -30,6 +30,7 @@ FUNCTION_BLOCK ABSTRACT FB_Object IMPLEMENTS I_PartOwner
     bPartRun : BOOL;
     bPartCap : BOOL; (* a part's safety time cap is reached *)
     bPartHoldOff : BOOL; (* a part tripped on a cause that holds a motor's coil off (Thermistor) *)
+    bPartNoLevel : BOOL; (* a part says the level is not to be believed (TransducerFault) *)
     bPartRequest : BOOL; (* a part asks for a normal run (not urgent) *)
     ePartTrip : E_UtError;
     ePartWarn : E_UtError;
@@ -70,6 +71,7 @@ METHOD PROTECTED FINAL EvaluateParts
   bPartRequest := FALSE;
   bPartCap := FALSE;
   bPartHoldOff := FALSE;
+  bPartNoLevel := FALSE;
   ePartTrip := E_UtError.None;
   ePartWarn := E_UtError.None;
   ipCur := ipFirstPart;
@@ -78,6 +80,7 @@ METHOD PROTECTED FINAL EvaluateParts
       EXIT;
     END_IF;
     eAct := ipCur.Evaluate(bOwnerRunCommand := bRunning, bResetRequest := bResetWanted, bStartMaskOn := bMasked, eErrorId => ePart);
+    IF ePart = E_UtError.TransducerFault THEN bPartNoLevel := TRUE; END_IF;
     CASE eAct OF
       E_PartAction.Trip:
         IF NOT bPartTrip THEN ePartTrip := ePart; END_IF;
