@@ -321,9 +321,9 @@ FOR nI := 1 TO nD DO
   END_IF;
   aDigitalOuts[nJ].eQuality := eWhere;
   IF nI <= 32 THEN
-    IF aDigitalOuts[nJ].bCommanded THEN nFunctionBits := nFunctionBits OR SHL(DWORD#1, nI - 1); END_IF;
-    IF aDigitalOuts[nJ].bGood THEN nGoodBits := nGoodBits OR SHL(DWORD#1, nI - 1); END_IF;
-    IF aDigitalOuts[nJ].bHoldOutputOff THEN nHeldOffBits := nHeldOffBits OR SHL(DWORD#1, nI - 1); END_IF;
+    IF aDigitalOuts[nJ].bCommanded THEN nFunctionBits := nFunctionBits OR SHL(DWORD#1, DINT_TO_INT(nI - 1)); END_IF;
+    IF aDigitalOuts[nJ].bGood THEN nGoodBits := nGoodBits OR SHL(DWORD#1, DINT_TO_INT(nI - 1)); END_IF;
+    IF aDigitalOuts[nJ].bHoldOutputOff THEN nHeldOffBits := nHeldOffBits OR SHL(DWORD#1, DINT_TO_INT(nI - 1)); END_IF;
   END_IF;
 END_FOR;
 
@@ -380,8 +380,8 @@ END_FOR;
 nTerminalBits := 0;
 nForcedBits := 0;
 FOR nJ := dLo TO MIN(dHi, dLo + 31) DO
-  IF aDigitalOutTerminals[nJ].bTerminal THEN nTerminalBits := nTerminalBits OR SHL(DWORD#1, nJ - dLo); END_IF;
-  IF aDigitalOutTerminals[nJ].bForced THEN nForcedBits := nForcedBits OR SHL(DWORD#1, nJ - dLo); END_IF;
+  IF aDigitalOutTerminals[nJ].bTerminal THEN nTerminalBits := nTerminalBits OR SHL(DWORD#1, DINT_TO_INT(nJ - dLo)); END_IF;
+  IF aDigitalOutTerminals[nJ].bForced THEN nForcedBits := nForcedBits OR SHL(DWORD#1, DINT_TO_INT(nJ - dLo)); END_IF;
 END_FOR;
 
 (* 7. status *)

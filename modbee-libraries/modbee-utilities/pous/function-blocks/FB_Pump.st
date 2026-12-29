@@ -59,6 +59,7 @@ METHOD PROTECTED Drive
   END_IF;
 END_METHOD
 
+{attribute 'estimated-stack-usage' := '1024'} (* an owner asks its equipment, never itself *)
 METHOD PROTECTED FeedbackOk : BOOL
   IF ipMotor <> NULL THEN
     FeedbackOk := ipMotor.bIsRunning;
@@ -91,6 +92,7 @@ METHOD PROTECTED OVERRIDE AllowOos : BOOL
   AllowOos := FALSE;
 END_METHOD
 
+{attribute 'estimated-stack-usage' := '1024'} (* an owner asks its equipment, never itself *)
 METHOD PROTECTED OVERRIDE RunHours : REAL
   IF ipMotor <> NULL THEN
     RunHours := ipMotor.fActRunHours;
@@ -138,6 +140,7 @@ METHOD PROTECTED OVERRIDE NotAuto : BOOL
   END_IF;
 END_METHOD
 
+{attribute 'estimated-stack-usage' := '1024'} (* an owner asks its equipment, never itself *)
 METHOD PROTECTED OVERRIDE Unavailable : BOOL
   IF ipMotor <> NULL THEN
     Unavailable := ipMotor.eActMode = E_Mode.Hand OR ipMotor.bIsFaulted OR NOT ipMotor.bIsAvailable;
